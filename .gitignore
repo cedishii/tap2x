@@ -1,0 +1,7 @@
+# Build output
+*.exe
+*.pdb
+
+# Local runtime data (logs, screenshots)
+*.log
+snapshots/
