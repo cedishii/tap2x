@@ -11,6 +11,13 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
+using System.Reflection;
+
+[assembly: AssemblyTitle("Tap2x")]
+[assembly: AssemblyProduct("Tap2x")]
+[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyInformationalVersion("1.0.0")]
 
 static class Tap2x
 {
@@ -80,6 +87,8 @@ static class Tap2x
         ThreadPool.QueueUserWorkItem(_ => { try { Console.Beep(Enabled ? 1200 : 500, 120); } catch { } });
         form.RefreshState();
     }
+
+    public const string Version = "1.0.0";
 
     static void Status(string s) { try { form.SetStatus(s); } catch { } }
 
@@ -492,7 +501,7 @@ class MainForm : Form
         stateLabel.Text = (on ? "ON" : "OFF") + "   ·   clicks: " + Tap2x.Clicks;
         stateLabel.ForeColor = on ? Color.FromArgb(0, 150, 60) : Color.FromArgb(200, 40, 40);
         toggleBtn.Text = on ? "Turn OFF  ( \\ )" : "Turn ON  ( \\ )";
-        Text = "Tap2x - " + (on ? "ON" : "OFF");
+        Text = "Tap2x " + Tap2x.Version + " - " + (on ? "ON" : "OFF");
         if (!on) statusLabel.Text = "Press \\ to turn on";
     }
 

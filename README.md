@@ -2,6 +2,12 @@
 
 A small Windows auto-clicker that watches the Roblox window for the purple "2x tap power" button and clicks it when it appears.
 
+## Download
+
+Grab `Tap2x.exe` from the [latest release](https://github.com/cedishii/tap2x/releases/latest). It's a single file; no install needed (Windows 10/11, uses the .NET Framework that comes with Windows).
+
+The exe isn't code-signed, so Windows SmartScreen may warn on first run: click **More info**, then **Run anyway**.
+
 ## Use
 
 - Run `Tap2x.exe`. A small status window opens.
