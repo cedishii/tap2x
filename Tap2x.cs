@@ -243,7 +243,7 @@ static class Tap2x
 
     public static bool Debug = false;
 
-    // The 2x button = purple disk with a white hand in the middle, standing alone.
+    // The 2x button = purple disk with a white (now yellow) hand in the middle, standing alone.
     // A purple character glow fails this: no white hand, and purple keeps going past the "edge".
     static bool LooksLikeButton(byte[] px, int stride, int W, int H, int cx, int cy, double R)
     {
@@ -264,7 +264,10 @@ static class Tap2x
                 if (x < 0 || y < 0 || x >= W || y >= H) continue;
                 total++;
                 int o = y * stride + x * 4;
-                if (px[o] >= 205 && px[o + 1] >= 205 && px[o + 2] >= 205) white++;
+                int pb = px[o], pg = px[o + 1], pr = px[o + 2];
+                bool whiteHand = pb >= 205 && pg >= 205 && pr >= 205;
+                bool yellowHand = pr >= 200 && pg >= 140 && pb <= 150 && pr - pb >= 90;   // hand turned yellow (Dec 2026)
+                if (whiteHand || yellowHand) white++;
             }
         double fin = (double)ringIn / n, fout = (double)ringOut / n, fw = total == 0 ? 0 : (double)white / total;
         bool ok = fin >= 0.7 && fout <= 0.65 && fw >= 0.08 && fw <= 0.7;

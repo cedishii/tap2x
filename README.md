@@ -8,7 +8,7 @@ A small Windows auto-clicker that watches the Roblox window for the purple "2x t
 - Press `\` (or the window's button) to toggle it on and off.
 - Closing the window exits.
 
-It only scans while Roblox is the foreground window, and tells the button (purple disk with a white hand) apart from the character's purple glow.
+It only scans while Roblox is the foreground window, and tells the button (purple disk with a white or yellow hand) apart from the character's purple glow.
 
 ## Build
 
