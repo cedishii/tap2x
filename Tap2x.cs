@@ -15,9 +15,9 @@ using System.Reflection;
 
 [assembly: AssemblyTitle("Tap2x")]
 [assembly: AssemblyProduct("Tap2x")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
-[assembly: AssemblyInformationalVersion("1.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
+[assembly: AssemblyInformationalVersion("1.0.1")]
 
 static class Tap2x
 {
@@ -31,8 +31,12 @@ static class Tap2x
     {
         // Lavender/purple of the button: high blue, mid red, green clearly present.
         // Excludes the saturated magenta on tools (green ~45).
-        return b >= 150 && g >= 60 && g <= 195 && r >= 95 && r <= 232
+        bool lavender = b >= 150 && g >= 60 && g <= 195 && r >= 95 && r <= 232
             && b - r >= 20 && r - g >= 30 && b - g >= 60;
+        // Brighter magenta-purple of the newer button art (Dec 2026, e.g. 230,60,250):
+        // blue near max, red close behind, green low.
+        bool vivid = b >= 215 && r >= 140 && g <= 130 && b - r >= -10 && r - g >= 90;
+        return lavender || vivid;
     }
 
     // ---------- win32 ----------
@@ -88,7 +92,7 @@ static class Tap2x
         form.RefreshState();
     }
 
-    public const string Version = "1.0.0";
+    public const string Version = "1.0.1";
 
     static void Status(string s) { try { form.SetStatus(s); } catch { } }
 
@@ -244,6 +248,9 @@ static class Tap2x
             // center of the bounding box = center of the circle (the hand doesn't skew it)
             int cx = (minX + maxX) / 2 * Step, cy = (minY + maxY) / 2 * Step;
             double R = (bw + bh) / 4.0 * Step;
+            // Real 2x buttons are big (R ~70-95 at ~1000px tall); the small purple "x2" boost
+            // badge by the XP bar (R ~33) looks the same otherwise.
+            if (R < H * 0.05) continue;
             if (!LooksLikeButton(px, stride, W, H, cx, cy, R)) continue;
             if (count > bestCount) { bestCount = count; best = new Point(cx, cy); }
         }
